@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="no">
+<head id="general">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="/vvilhome/styles/global_styles.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<head>
+    <title>VVIL</title>
+    <style>
+        table {
+            font-size: 16px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .event-table thead tr {
+            background-color: lightgrey;
+        }
+
+        .event-table th {
+            border-top: 2px solid black;
+        }
+        .event-table th, .event-table td {
+            border-bottom: 2px solid black;
+            padding: 5px;
+        }
+
+
+        .event-table {
+            border-spacing: 0px;
+        }
+
+     
+
+        tbody tr:nth-child(odd) {
+            background-color:aquamarine;
+        }
+        tbody tr:nth-child(even) {
+            background-color:aliceblue;
+        }
+
+        .arrangements {
+            height: 150px;
+            overflow: auto;
+        }
+
+
+    </style>
+</head>
+<body>
+
+<main id="global-frame">
+    <div id="top-bar">
+        <a style="height: 90%; font-size: 25px; margin-left: 5px;" href="/vvilhome/index.html">
+            <i class="fa fa-home" aria-hidden="true" style="color: white;"></i>
+        </a>
+        <span style="margin-left: auto; color: white">
+            VESTNES VARFJELL
+        </span>
+        <img src="/vvilhome/logo.png" height="100%" style="margin-left: auto;">
+    </div>
+    <div id="main-content">
+    <div id="wide-menu">
+        <button class="accordion" id="theclub">Klubben</button>
+        <div class="panel level-one">
+            <table class="menu-table">
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/theclub/about.html" id="about">Om oss</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/theclub/membership.html" id="membership">Medlemskap</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/theclub/theclub-leaders.html" id="club-leaders">Ledelse</a>
+                    </td>
+                </tr>
+            </table>            
+        </div>
+
+        <button class="accordion" id="allidrett">Allidrett</button>
+        <div class="panel level-one">
+            <table class="menu-table">
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/allidrett/allidrett-contact.html" id="allidrett-contact">Kontaktpersoner</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+
+        <button class="accordion" id="football">Fotball</button>
+        <div class="panel level-one">
+            <table class="menu-table">
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/football/football-leaders.html" id="football-leaders">Gruppeledelse</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/football/football-teams.html" id="football-teams">Lagene</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/football/football-prices.html" id="football-prices">Treningsavgifter</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <button class="accordion" id="handball">Håndball</button>
+        <div class="panel level-one">
+            <table class="menu-table">
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/handball/handball-leaders.html" id="handball-info">Gruppeledelse</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/handball/handball-teams.html" id="handball-teams">Lagene</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/handball/handball-prices.html" id="handball-prices">Treningsavgifter</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <button class="accordion" id="Karate">Karate</button>
+        <div class="panel level-one">
+            <table class="menu-table">
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/karate/karate-leaders.html" id="karate-leaders">Gruppeledelse</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/karate/karate-teams.html" id="karate-teams">Lagene</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/karate/karate-prices.html" id="karate-prices">Treningsavgifter</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <button class="accordion" id="fit4u">Fit4U</button>
+        <div class="panel level-one">
+            <table class="menu-table">
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/fit4u/fit4u-leaders.html" id="fit4u-leaders">Gruppeledelse</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/fit4u/fit4u-activities.html" id="fit4u-activities">Treninger</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/fit4u/fit4u-prices.html" id="fit4u-prices">Treningsavgifter</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <button class="accordion" id="sykkel">Sykkel</button>
+        <div class="panel level-one">
+            <table class="menu-table">
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/sykkel/sykkel-leaders.html" id="sykkel-leaders">Gruppeledelse</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/sykkel/sykkel-activities.html" id="sykkel-activities">Treninger</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/sykkel/sykkel-prices.html" id="sykkel-prices">Treningsavgifter</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        
+        <button class="accordion" id="kravmaga">Krav maga</button>
+        <div class="panel level-one">
+            <table class="menu-table">
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/kravmaga/kravmaga-leaders.html" id="kravmaga-leaders">Gruppeledelse</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/kravmaga/kravmaga-activities.html" id="kravmaga-activities">Treninger</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/kravmaga/kravmaga-prices.html" id="kravmaga-prices">Treningsavgifter</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <a href="/vvilhome/pages/bruktbutikken.html" id="bruktbutikken">Bruktbutikken</a>
+        
+
+    </div>
+</div>
+</main>
+
+<div id="content" hidden>
+    <div>
+    <h1>Arrangementskalender</h1>
+    <div class="arrangements">
+    <table class="event-table">
+        <thead>
+            <tr>
+                <th>Dato</th>
+                <th>Arrangement</th>
+                <th>Sted</th>
+                <th>Tid</th>
+            </tr>
+        </thead>
+        <tbody>
+             <tr>
+                <td>28.08</td>
+                <td> VVIL - Molde 3 </td>
+                <td> Vestnes idrettspark</td>
+                <td>19:00-21:00</td>
+            </tr>
+            <tr>
+                <td>29.08</td>
+                <td>VVIL G14 - Aure </td>
+                <td> Vestnes idrettspark</td>
+                <td>14:00-15:30</td>
+            </tr>
+            <tr>
+                <td>10.09</td>
+                <td>VVIL J14 - Træff</td>
+                <td> Vestnes idrettspark</td>
+                <td>15:00-17:00</td>
+            </tr>
+             <tr>
+                <td>12.09</td>
+                <td>VVIL - Bud/Bryn</td>
+                <td> Vestnes idrettspark</td>
+                <td>15:00-17:00</td>
+            </tr>
+            <tr>
+                <td>14.10</td>
+                <td>Rådsmøte</td>
+                <td>Frivilligsentralen</td>
+                <td>18:00 - 20:00</td>
+            </tr>
+             <tr>
+                <td>17.10</td>
+                <td>VVIL - Malmefjorden</td>
+                <td> Vestnes idrettspark</td>
+                <td>14:00-16:00</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    </div>
+
+    <div id="news">
+        <h1>Nyheter</h1>
+    </div>
+</div>
+
+<script type="module">
+  const handle = "vestnesvarfjellil.bsky.social";
+
+const res = await fetch(
+  `https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${handle}&limit=1`
+);
+
+const data = await res.json();
+console.log(data)
+let postDid = null
+if (data.feed) {
+    if (data.feed[0].reply) { 
+        console.log(data.feed[0].reply)
+        //postDid = data.feed[0].reply.root.uri.split("/").at(-1)
+        postDid = data.feed[0].reply.root.uri
+    } else {
+        //postDid = data.feed[0]?.post.uri.split("/").at(-1)
+        postDid = data.feed[0]?.post.uri
+    }
+}
+
+
+
+let newPost = document.createElement("div")
+let newsDiv = document.getElementById("news")
+if(postDid) {
+    
+    //newPost.innerHTML = `<blockquote class="bluesky-embed" data-bluesky-uri="at://did:plc:c4sxdhcoonpyhr4cz42q7v4q/app.bsky.feed.post/${postDid}" data-bluesky-cid="bafyreigspgn7m3graco43bsr7hqcictwtbvct3nwznarwpkdqqmqtwelxi" data-bluesky-embed-color-mode="system"><p lang="en">#mathstoday<br><br><a href="https://bsky.app/profile/did:plc:c4sxdhcoonpyhr4cz42q7v4q/post/${postDid}?ref_src=embed">[image or embed]</a></p>&mdash; OpenMathBooks (<a href="https://bsky.app/profile/did:plc:c4sxdhcoonpyhr4cz42q7v4q?ref_src=embed">@openmathbooks.bsky.social</a>) <a href="https://bsky.app/profile/did:plc:c4sxdhcoonpyhr4cz42q7v4q/post/at://did:plc:c4sxdhcoonpyhr4cz42q7v4q/app.bsky.feed.post/${postDid}?ref_src=embed">7:10 AM · Jul 18, 2026</a></blockquote>`
+    newPost.innerHTML = `<blockquote
+      class="bluesky-embed"
+      data-bluesky-uri=${postDid}>
+    </blockquote>`
+    newsDiv.appendChild(newPost)
+}
+
+// Add Bluesky's embed script
+const script = document.createElement("script");
+script.async = true;
+script.src = "https://embed.bsky.app/static/embed.js";
+document.body.appendChild(script);
+</script>
+
+
+<script id="global-script">
+    let activeAccordions = new Set()
+document.getElementById("main-content").appendChild(document.getElementById("content"))
+document.getElementById("content").hidden = false
+if (sessionStorage.getItem("accordions")) {
+    let activeIDs = sessionStorage.getItem("accordions").split(' ')
+    for(id of activeIDs) {
+        let activeElement = document.getElementById(id)
+        activeElement.classList.add("active")
+        viewPanel(activeElement)
+        activeAccordions.add(id)
+    }
+}
+
+function viewPanel(element) {
+    var panel = element.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+}
+
+var acc = document.getElementsByClassName("accordion");
+var i;
+
+for (let i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    if (this.classList.contains("active")) {
+        activeAccordions.add(this.id)
+    } else {
+        activeAccordions.delete(this.id)
+    }
+    sessionStorage.setItem("accordions", [...activeAccordions].join(" "))
+    viewPanel(this)
+    console.log(":", sessionStorage.getItem("accordions"))
+  });
+}
+
+
+
+for (const  element of document.getElementById("wide-menu").getElementsByTagName("a")) {
+    element.addEventListener("click", function() {
+        if (element.id) {
+            sessionStorage.setItem("chosenPage", element.id)
+        }
+    })
+}
+
+let chosenPage = sessionStorage.getItem("chosenPage")
+
+if(chosenPage) {
+    if(window.location.href.includes(chosenPage)) {
+        document.getElementById(chosenPage).classList.add("chosen-page")
+    }
+}
+</script>
+</body>
+</html>

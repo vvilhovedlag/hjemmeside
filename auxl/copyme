@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="no">
+    <head id="general"></head>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <main id="global-frame"></main>
+        <div id="content"></div>
+
+        <script id="global-script"></script>
+    </body>
+</html>

@@ -1,0 +1,31 @@
+.price-table {
+  font-family: arial, sans-serif;
+  width: 100%;
+  border-spacing: 0px;
+}
+
+.price-table td, .price-table th {
+  border-left: 2px solid black;
+  border-bottom: 2px solid black;
+  text-align: left;
+  padding: 8px;
+}
+.price-table td:last-child, .price-table th:last-child {
+  border-right: 2px solid black;
+}
+
+.price-table th {
+  border-top: 2px solid black;
+}
+
+.price-table tr:nth-child(even) {
+  background-color: #D6EEEE;
+}
+
+.price-table tr:nth-child(odd) {
+  background-color: #dddddd;
+}
+
+.price-table tr:first-child {
+  background-color: white;
+}

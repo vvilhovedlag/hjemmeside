@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Om klubben</title>
+
+    <style>
+        :root {
+            --vvil-blue: rgb(0, 35, 108);
+        }
+
+        #top-bar {
+            display: flex;
+            align-items: center;
+            height: 40px;
+            background-color: var(--vvil-blue);
+        }
+
+        #wide-menu {
+            width: 200px;
+            display: inline-block;
+        }
+        
+        #wide-menu button, #wide-menu a {
+        background-color: rgb(0, 35, 108);
+        color: white;
+        width: 100%;
+        text-align: left;
+        text-decoration: none;
+        display: block;
+        cursor: pointer;
+        padding-left: 10px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-size: 20px;
+        margin: 0;          /* Reset default margin */
+        border: none;       /* Remove default border */
+        padding: 8px 10px; /* Ensure consistent padding */
+        box-sizing: border-box; /* Include padding in width calculation */
+}
+
+
+        #wide-menu a:hover, #wide-menu button.active, #wide-menu button.accordion:hover {
+            background-color: #ccc !important;
+        }
+
+        .panel {
+            display: none;
+            background-color: white;
+            overflow: hidden;
+        }
+
+
+        #content {
+            width: 400px;
+            display: inline-block;
+            vertical-align: top;
+        }
+
+        #main-contet {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .menu-table {
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        .menu-table td,  .menu-table tr {
+                padding: 0;
+                margin: 0;
+        }
+        
+        .menu-table td:first-child {
+            background-color: aliceblue;
+            width: 20px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div id="top-bar">
+        
+        <a style="height: 70%;" href="/vvilhome/index.html">
+            <img src="/vvilhome/home.png" height="100%;">
+        </a>
+        <span style="margin-left: auto; color: white">
+            VESTNES VARFJELL
+        </span>
+        <img src="../logo.png" height="100%" style="margin-left: auto;">
+    </div>
+    <div id="main-content">
+    <div id="wide-menu">
+        <button class="accordion" id="about">Om klubben</button>
+        <div class="panel level-one">
+            <a id="info">Info</a>
+            <button class="accordion" id="org">Ledelse og organisasjon</button>
+            <div class="panel">
+                <table class="menu-table">
+                    <tr>
+                        <td></td>
+                        <td><a id="docs">Docs</a></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td><a id="heisann">Heisann</a></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div id="content">
+        <p>Stiftet 29. september 1900</p>
+        <p>Medlemmer i 2025: 727</p>
+        <p>Adresse:</p>
+        <p>Kontakt: leder@vvil.no</p>
+    </div>
+</div>
+<script>
+
+console.log(sessionStorage.getItem("accordions"))
+if (sessionStorage.getItem("accordions")) {
+    let activeIDs = sessionStorage.getItem("accordions").split(' ')
+    for(id of activeIDs) {
+        let activeElement = document.getElementById(id)
+        activeElement.classList.add("active")
+        viewPanel(activeElement)
+    }
+}
+
+function viewPanel(element) {
+    var panel = element.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+}
+
+let activeAccordions = new Set()
+var acc = document.getElementsByClassName("accordion");
+var i;
+
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    if (this.classList.contains("active")) {
+        activeAccordions.add(this.id)
+    } else {
+        activeAccordions.delete(this.id)
+    }
+    sessionStorage.setItem("accordions", [...activeAccordions].join(' '))
+    viewPanel(this)
+  });
+}
+</script>    
+</body>
+</html>
