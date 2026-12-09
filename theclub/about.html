@@ -1,49 +1,65 @@
 <!DOCTYPE html>
 <html lang="no">
-    <head id="general">
+<head id="general">
         <meta charset="UTF-8">
         <link rel="stylesheet" href="/styles/global_styles.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-    <head>
-        <title>Om klubben</title>
-        <style>
+<head>
+    <title>Om klubben</title>
+    <style>
+        #info-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .info-div {
+            text-align: center;
+            vertical-align: top;
+            background-color: rgb(252, 156, 0);
+            min-height: 100px;
+            width: 150px;
+            flex: 0 1 auto;
+            border: 2pt solid black;
+            border-radius: 5%;
+            box-sizing: border-box;
+            padding: 5px;
+        }
+
+        .info-div p {
+            margin-top: 2px;
+            margin-bottom: 2px;
+        }
+
+        .info-div img {
+            margin-top: 5px;
+            height: 40px;
+        }
+
+        @media (max-width: 400px) {
             .info-div {
-                text-align: center;
-                vertical-align: top;
-                background-color: rgb(252, 156, 0);
-                height: 100px;
-                width: 150px;
-                display: inline-block;
-                border-style: solid 2pt;
-                margin-top: 10px;
-                margin-left: 10px;
-                border-radius: 5%;
+                width: calc(50% - 10px);
+                min-height: 0;
             }
-
-            .info-div p {
-                margin-top: 2px;
-                margin-bottom: 2px;
-            }
-
-            .info-div img {
-                margin-top: 5px;
-            }
-        </style>
-
-    </head>
-    <body>
+        }
+    </style>
+</head>
+<body>
 
 <main id="global-frame">
     <div id="top-bar">
-        <a style="height: 90%; font-size: 25px; margin-left: 5px;" href="/index.html">
-            <i class="fa fa-home" aria-hidden="true" style="color: white;"></i>
-        </a>
-        <span style="margin-left: auto; color: white">
-            VESTNES VARFJELL
-        </span>
-        <img src="/logo.png" height="100%" style="margin-left: auto;">
+    <button id="menu-toggle" aria-label="Åpne meny" aria-expanded="false">
+        <i class="fa fa-bars" aria-hidden="true"></i>
+    </button>
+    <a style="height: 90%; font-size: 25px; margin-left: 5px;" href="/index.html">
+        <i class="fa fa-home" aria-hidden="true" style="color: white;"></i>
+    </a>
+    <span style="margin-left: auto; color: white" class="top-bar-title">
+        VESTNES VARFJELL
+    </span>
+    <img src="/logo.png" width="5%" style="margin-left: auto;">
     </div>
     <div id="main-content">
     <div id="wide-menu">
@@ -78,6 +94,18 @@
                     <td></td>
                     <td>
                         <a href="/allidrett/allidrett-contact.html" id="allidrett-contact">Kontaktpersoner</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/allidrett/allidrett-activities.html" id="allidrett-activities">Aktiviteter</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/allidrett/allidrett-prices.html" id="allidrett-prices">Treningsavgifter</a>
                     </td>
                 </tr>
             </table>
@@ -235,38 +263,33 @@
 </div>
 </main>
 
-<div id="content">
+<div id="content" hidden>
+    <h1>Om klubben</h1>
     <div id="info-container">
-    <p>
-    <div class="info-div">
-        <img src="./pen.png" height="30px">
-        <p>Stiftet</p>
-        <p>29. september</p>
-        <p>1900</p>
-    </div>
         <div class="info-div">
-            <img src="./membershipicon.jpeg" height="30px">
-            <p>Melemstall i 2025</p>
+            <img src="./pen.png" height="30" alt="">
+            <p>Stiftet</p>
+            <p>29. september</p>
+            <p>1900</p>
+        </div>
+        <div class="info-div">
+            <img src="./membershipicon.jpeg" height="30" alt="">
+            <p>Medlemstall i 2025</p>
             <p>727</p>
         </div>
-    </p>
-    <p>
         <div class="info-div">
-            <img src="./mailicon.png" height="30px">
-            <p>
-            leder@vvil.no
-            </p>
+            <img src="./mailicon.png" height="30" alt="">
+            <p>leder@vvil.no</p>
         </div>
         <div class="info-div">
-            <img src="./posticon.png" height="30px">
+            <img src="./posticon.png" height="30" alt="">
             <p>Postboks 104</p>
             <p>6399 Vestnes</p>
         </div>
-    </p>
     </div>
 </div>
 
-        <script id="global-script">
+<script id="global-script">
     let activeAccordions = new Set()
 document.getElementById("main-content").appendChild(document.getElementById("content"))
 document.getElementById("content").hidden = false
@@ -323,6 +346,23 @@ if(chosenPage) {
         document.getElementById(chosenPage).classList.add("chosen-page")
     }
 }
+
+// Hamburger-meny på mobil
+const menuToggle = document.getElementById("menu-toggle");
+const wideMenu = document.getElementById("wide-menu");
+if (menuToggle && wideMenu) {
+    menuToggle.addEventListener("click", function () {
+        const isOpen = wideMenu.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+    // Lukk menyen når man velger en lenke (typisk mobilatferd)
+    for (const link of wideMenu.getElementsByTagName("a")) {
+        link.addEventListener("click", function () {
+            wideMenu.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    }
+}
 </script>
-    </body>
+</body>
 </html>

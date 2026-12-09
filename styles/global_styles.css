@@ -5,6 +5,12 @@
   --top-bar-height: 40px;
 }
 
+/* Nye globale regler */
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
 body {
   max-width: 1000px;
   font-family: Roboto, Verdana, Geneva, Tahoma, sans-serif;
@@ -19,9 +25,21 @@ body {
   background-color: var(--vvil-blue);
 }
 
+/* Hamburger-knapp: skjult på desktop, vises på mobil */
+#menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
 #wide-menu {
   width: var(--menu-width);
   display: inline-block;
+  vertical-align: top;
 }
 
 #wide-menu button, #wide-menu a {
@@ -32,18 +50,16 @@ body {
   text-decoration: none;
   display: block;
   cursor: pointer;
-  padding-left: 10px;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   font-size: 20px;
-  margin: 0;          /* Reset default margin */
-  border: none;       /* Remove default border */
-  padding: 8px 10px; /* Ensure consistent padding */
-  box-sizing: border-box; /* Include padding in width calculation */
+  margin: 0;
+  border: none;
+  padding: 12px 10px; /* litt høyere padding = bedre klikkflate på mobil */
+  box-sizing: border-box;
 }
 
-
 #wide-menu a:hover, #wide-menu button.active, #wide-menu button.accordion:hover {
-    background-color: var(--vvil-orange) !important;
+  background-color: var(--vvil-orange) !important;
 }
 
 #wide-menu .chosen-page {
@@ -52,31 +68,31 @@ body {
 }
 
 .panel {
-    display: none;
-    background-color: white;
-    overflow: hidden;
+  display: none;
+  background-color: white;
+  overflow: hidden;
 }
 
 #main-content {
   position: relative;
 }
 
-
+/* Flytende bredde i stedet for fast 500px */
 #content {
-    background-color: white;
-    padding-left: 15px;
-    padding-right: 15px;
-    border-radius: 10px;
-
-    position: absolute;
-    top: 20px;
-    left: calc(var(--menu-width) + 20px);
-    width: 500px;
-    display: inline-block;
-    vertical-align: top;
+  background-color: white;
+  padding: 15px;
+  border-radius: 10px;
+  position: absolute;
+  top: 20px;
+  left: calc(var(--menu-width) + 20px);
+  width: calc(100% - var(--menu-width) - 40px);
+  max-width: 800px;
+  display: inline-block;
+  vertical-align: top;
+  box-sizing: border-box;
 }
 
-#content :is(h1, h2, h3, h4,) {
+#content :is(h1, h2, h3, h4) {
   color: var(--vvil-blue);
 }
 
@@ -85,7 +101,7 @@ body {
   border-spacing: 0;
 }
 
-.menu-table td,  .menu-table tr {
+.menu-table td, .menu-table tr {
   padding: 0;
   margin: 0;
 }
@@ -95,59 +111,134 @@ body {
   width: 20px;
 }
 
+.menu-menu td:nth-child(2),
 .menu-table td:nth-child(2) {
   width: 180px;
 }
 
 .member-div {
-    vertical-align: top;
-    background-color: var(--vvil-blue);
-    height: 100px;
-    width: 170px;
-    display: inline-block;
-    /*border: 2px solid rgb(255, 165, 0);*/
-    margin-top: 10px;
-    margin-right: 10px;
-    border-radius: 15px;
-    color: white;
-    padding: 10px;
+  background-color: var(--vvil-blue);
+  width: 170px;
+  display: inline-block;
+  margin-top: 10px;
+  margin-right: 10px;
+  border-radius: 15px;
+  color: white;
+  padding: 10px;
+  box-sizing: border-box;
+  vertical-align: top;
 }
 
 .member-div p {
-    margin-top: 2px;
-    margin-bottom: 2px;
+  margin-top: 2px;
+  margin-bottom: 2px;
 }
 
 .member-div p:nth-child(1) {
-    font-weight: bold;
+  font-weight: bold;
 }
+
 .member-div p:nth-child(2) {
-    font-size: small;
-    margin-bottom: 10px;
+  font-size: small;
+  margin-bottom: 10px;
 }
 
 .member-div p:nth-child(3) {
-    font-size: small;
-    margin-bottom: 5px;
+  font-size: small;
+  margin-bottom: 5px;
 }
 
 .member-div p:nth-child(4) {
-    font-size: x-small;
+  font-size: x-small;
 }
 
-
 .member-div p:nth-child(3)::before {
-    content: "\f095"; /* Unicode for Font Awesome checkmark icon */
-    font-family: "Font Awesome 6 Free";
-    font-weight: 900;
-    color: white;
-    margin-right: 8px;
+  content: "\f095";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: white;
+  margin-right: 8px;
 }
 
 .member-div p:nth-child(4)::before {
-    content: "\f0e0"; /* Unicode for Font Awesome checkmark icon */
-    font-family: "Font Awesome 6 Free";
-    font-weight: 900;
-    color: white;
-    margin-right: 8px;
+  content: "\f0e0";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: white;
+  margin-right: 8px;
+}
+
+/* Tabellwrapper skal kunne scrolle sidelengs om nødvendig */
+.arrangements {
+  height: 150px;
+  overflow: auto;
+}
+
+.event-table {
+  width: 100%;
+  border-spacing: 0;
+}
+
+.event-table thead tr {
+  background-color: lightgrey;
+}
+
+.event-table th, .event-table td {
+  border-bottom: 2px solid black;
+  padding: 5px;
+  text-align: left;
+}
+
+/* ============ MOBIL ============ */
+@media (max-width: 700px) {
+
+  /* Hamburger-knappen vises */
+  #menu-toggle {
+    display: block;
+  }
+
+  /* Menyen er skjult til den åpnes */
+  #wide-menu {
+    display: none;
+    width: 100%;
+  }
+
+  /* Underlenker (f.eks. "Kontaktpersoner") fyller hele menybredden,
+     unntatt innrykket på 20 px */
+  #wide-menu .menu-table {
+    width: 100%;
+  }
+
+  #wide-menu .menu-table td:nth-child(2) {
+    width: auto;
+  }
+
+  #wide-menu.open {
+    display: block;
+  }
+
+  /* Innholdet fyller skjermen, ikke absolutt posisjonert */
+  #content {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin: 10px;
+  }
+
+  #main-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Medlemskortene legger seg flere per rad */
+  .member-div {
+    display: inline-block;
+    max-width: 170px;
+    width: calc(50% - 10px);
+  }
+
+  /* Mindre tittel i topplinja så logoen får plass */
+  #top-bar .top-bar-title {
+    font-size: 14px;
+  }
 }

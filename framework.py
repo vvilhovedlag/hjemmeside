@@ -74,22 +74,43 @@ if(chosenPage) {
         document.getElementById(chosenPage).classList.add("chosen-page")
     }
 }
+
+// Hamburger-meny på mobil
+const menuToggle = document.getElementById("menu-toggle");
+const wideMenu = document.getElementById("wide-menu");
+if (menuToggle && wideMenu) {
+    menuToggle.addEventListener("click", function () {
+        const isOpen = wideMenu.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+    // Lukk menyen når man velger en lenke (typisk mobilatferd)
+    for (const link of wideMenu.getElementsByTagName("a")) {
+        link.addEventListener("click", function () {
+            wideMenu.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    }
+}
 </script>"""
+
     substitution = ['<script id="global-script">(.*?)</script>', global_script]
     text_handler = re.compile(substitution[0], re.DOTALL)
     content = text_handler.sub(substitution[1], content)
     
-    build = "vvilhome/"
+    build = "/vvilhome"
     build = ""
     frame = f"""<main id="global-frame">
     <div id="top-bar">
-        <a style="height: 90%; font-size: 25px; margin-left: 5px;" href="{build}/index.html">
-            <i class="fa fa-home" aria-hidden="true" style="color: white;"></i>
-        </a>
-        <span style="margin-left: auto; color: white">
-            VESTNES VARFJELL
-        </span>
-        <img src="{build}/logo.png" height="100%" style="margin-left: auto;">
+    <button id="menu-toggle" aria-label="Åpne meny" aria-expanded="false">
+        <i class="fa fa-bars" aria-hidden="true"></i>
+    </button>
+    <a style="height: 90%; font-size: 25px; margin-left: 5px;" href="{build}/index.html">
+        <i class="fa fa-home" aria-hidden="true" style="color: white;"></i>
+    </a>
+    <span style="margin-left: auto; color: white" class="top-bar-title">
+        VESTNES VARFJELL
+    </span>
+    <img src="{build}/logo.png" width="5%" style="margin-left: auto;">
     </div>
     <div id="main-content">
     <div id="wide-menu">
@@ -124,6 +145,18 @@ if(chosenPage) {
                     <td></td>
                     <td>
                         <a href="{build}/allidrett/allidrett-contact.html" id="allidrett-contact">Kontaktpersoner</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/allidrett/allidrett-activities.html" id="allidrett-activities">Aktiviteter</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <a href="/vvilhome/allidrett/allidrett-prices.html" id="allidrett-prices">Treningsavgifter</a>
                     </td>
                 </tr>
             </table>
