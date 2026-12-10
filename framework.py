@@ -150,13 +150,13 @@ if (menuToggle && wideMenu) {
                 <tr>
                     <td></td>
                     <td>
-                        <a href="/vvilhome/allidrett/allidrett-activities.html" id="allidrett-activities">Aktiviteter</a>
+                        <a href="{build}/allidrett/allidrett-activities.html" id="allidrett-activities">Aktiviteter</a>
                     </td>
                 </tr>
                 <tr>
                     <td></td>
                     <td>
-                        <a href="/vvilhome/allidrett/allidrett-prices.html" id="allidrett-prices">Treningsavgifter</a>
+                        <a href="{build}/allidrett/allidrett-prices.html" id="allidrett-prices">Treningsavgifter</a>
                     </td>
                 </tr>
             </table>
