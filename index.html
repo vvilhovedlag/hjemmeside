@@ -10,10 +10,31 @@
     <title>VVIL</title>
     <style>
         table {
-            font-size: 16px;
             width: 100%;
             text-align: center;
         }
+
+        .table-container {
+            container-type: inline-size; /* gjør beholderen til en "container" */
+            }
+
+            .event-table {
+            width: 100%;
+            border-collapse: collapse;
+            }
+
+            /* Skaler tekststørrelsen etter beholderens bredde */
+            .event-table {
+            font-size: clamp(0.55rem, 1.6cqi, 1.1rem);
+            }
+
+            /* Juster også luft i cellene proporsjonalt */
+            .event-table th,
+            .event-table td {
+            padding: 0.5cqi 1cqi;
+            white-space: nowrap; /* hindrer linjebryting i celler */
+            text-align: left;
+            }
 
         .event-table thead tr {
             background-color: lightgrey;
@@ -22,16 +43,6 @@
         .event-table th {
             border-top: 2px solid black;
         }
-        .event-table th, .event-table td {
-            border-bottom: 2px solid black;
-            padding: 5px;
-        }
-
-
-        .event-table {
-            border-spacing: 0px;
-        }
-
      
 
         tbody tr:nth-child(odd) {
@@ -313,7 +324,8 @@
 </div>
 
 <script type="module">
-  const handle = "vestnesvarfjellil.bsky.social";
+
+for(let handle of ["vestnesvarfjellil.bsky.social", "vvilhandball.bsky.social"]) {
 
 const res = await fetch(
   `https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${handle}&limit=1`
@@ -345,6 +357,7 @@ if(postDid) {
       data-bluesky-uri=${postDid}>
     </blockquote>`
     newsDiv.appendChild(newPost)
+}
 }
 
 // Add Bluesky's embed script
